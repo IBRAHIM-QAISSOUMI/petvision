@@ -1,0 +1,83 @@
+@tailwind utilities;
+
+.stApp {
+  background: radial-gradient(ellipse at 50% 48%, #e6f6f0 0%, #f7faf9 68%);
+  color:#112b36; font-family:"Source Sans 3","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+header[data-testid="stHeader"], #MainMenu, footer, [data-testid="stToolbar"] { display:none }
+.stMainBlockContainer {max-width:1060px; padding:28px 32px 48px;}
+.stApp [data-testid="stHtml"] {line-height:1.45}
+.stApp .border-b {border-width:0 0 1px}
+.st-key-studio {
+  background:#fff; border:1px solid #dfebe7; border-radius:30px; padding:16px;
+  box-shadow:0 20px 50px -22px #17473f2b,0 2px 5px #16352b05;
+}
+.pv-art,.pv-preview {display:block;width:100%;height:clamp(380px,30vw,430px);border-radius:19px;object-fit:cover}
+.pv-preview {object-fit:contain;background:#eef5f3}
+.st-key-controls {padding:12px 20px 12px 0;gap:17px}
+.st-key-studio [data-testid="stFileUploaderDropzone"] {
+  display:flex;flex-direction:column;justify-content:center;gap:12px;
+  min-height:192px;padding:18px 10px;background:#f4fbf9;border:2px dashed #9dcec4;border-radius:18px;
+}
+.st-key-studio [data-testid="stFileUploaderDropzone"]:hover {background:#eaf8f4;border-color:#08796d}
+.st-key-studio [data-testid="stFileUploaderDropzoneInstructions"] {
+  display:flex;flex-direction:column;align-items:center;margin:0;padding:0;gap:5px;text-align:center;
+}
+.st-key-studio [data-testid="stFileUploaderDropzoneInstructions"] > * {display:none}
+.st-key-studio [data-testid="stFileUploaderDropzoneInstructions"]::before {
+ content:"";width:44px;height:44px;border-radius:14px;
+ background:#d8f3ed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='25' width='25' viewBox='0 0 24 24' fill='none' stroke='%2308776b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15v4q0 2 2 2h14q2 0 2-2v-4M12 16V3m-5 5 5-5 5 5'/%3E%3C/svg%3E") center no-repeat;
+}
+.st-key-studio [data-testid="stFileUploaderDropzoneInstructions"]::after {
+ content:"Glissez votre photo ici";font-size:16px;font-weight:600;color:#173b39;
+}
+.st-key-studio [data-testid="stFileUploaderDropzone"]::after {
+ content:"JPG ou PNG  ·  10 Mo maximum";font-size:12px;color:#516d6b;
+}
+.st-key-studio [data-testid="stFileUploaderDropzone"] button[kind="secondary"] {
+  font-size:0; border:0; border-radius:11px; padding:10px 26px;
+  background:#08796d;color:white;min-height:42px;box-shadow:0 3px 6px #08796d21;
+}
+.st-key-studio [data-testid="stFileUploaderDropzone"] button[kind="secondary"] > * {display:none}
+.st-key-studio [data-testid="stFileUploaderDropzone"] button[kind="secondary"]::after {content:"Choisir une photo";font-size:15px;font-weight:600}
+.st-key-studio [data-testid="stFileUploaderDropzone"] button[kind="secondary"]:hover {background:#075e55}
+.st-key-studio .stButton button {border:1px solid #dce6e3;background:white;color:#1f3940;border-radius:12px;gap:8px;padding:7px 10px}
+.st-key-studio .stButton button:hover {border-color:#08796d;color:#06675d;background:#f5fcfa}
+.st-key-examples button::before {content:"";width:38px;height:38px;background-size:cover;background-position:center;border-radius:9px;flex-shrink:0}
+.st-key-examples .stButton p {font-size:14px;font-weight:600}
+.st-key-examples [data-testid="stElementContainer"]:has(style) {display:none}
+.stApp button:focus-visible {outline:3px solid #51b8ae;outline-offset:3px}
+.stApp [data-testid="stExpander"] details {border:0;background:transparent;color:#456361}
+.stApp [data-testid="stExpander"] summary:hover {color:#08796d}
+@media(max-width: 760px) {
+ .stMainBlockContainer {padding:18px 15px 36px}
+ .st-key-studio {padding:11px;border-radius:23px}
+ .st-key-studio [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {flex-direction:column;gap:8px}
+ .st-key-studio [data-testid="stColumn"] {width:100%!important;flex:1 1 auto!important}
+ .pv-art {height:clamp(158px,45vw,230px);object-position:center 57%}
+ .pv-preview {height:220px}
+ .st-key-controls {padding:6px;gap:12px}
+ .st-key-examples .stButton button {padding:5px;gap:4px}
+ .st-key-examples .stButton p {font-size:13px}
+ .st-key-examples button::before {width:30px;height:30px}
+}
+.st-key-studio [data-testid="stFileUploaderDropzone"] {align-items:center;text-align:center}
+.st-key-studio [data-testid="stFileUploaderDropzone"] > span {order:2;align-self:center;margin:0}
+.st-key-studio [data-testid="stFileUploaderDropzone"]::after {order:3}
+.st-key-studio [data-testid="stFileUploaderDropzoneInstructions"] {order:1;align-self:center;flex:0 0 auto}
+.st-key-studio [data-testid="stFileUploaderDropzone"] button[kind="secondary"] {width:100%}
+.st-key-examples button > div {flex-grow:0}
+.pv-logo,.pv-lock {display:inline-block;background:center/contain no-repeat}
+.pv-logo {width:39px;height:39px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2239%22%20height%3D%2239%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22white%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2213%22%20fill%3D%22%2308796d%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2211%22%20cy%3D%2217%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%2212%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%2212%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2217%22%20rx%3D%223%22%20ry%3D%224%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M11%2027Q20%209%2029%2027Q30%2034%2021%2030Q10%2034%2011%2027%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E")}
+.pv-lock {width:15px;height:15px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2215%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.8%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%2214%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%2010V7a4%204%200%200%201%208%200v3m-4%204v3%22%2F%3E%3C%2Fsvg%3E")}
+@media(max-width:760px){.pv-art{height:clamp(186px,54vw,255px)}}
+
+.st-key-studio [data-testid="stFileChips"] {justify-content:center;flex-direction:column;align-items:center;gap:14px}
+.st-key-studio [data-testid="stFileChip"] {max-width:100%;padding:8px 14px;background:#e0f3ee;border-radius:12px}
+.st-key-studio [data-testid="stFileChips"] button[kind="borderlessIcon"] {width:auto;padding:9px 20px;background:#08796d;color:white;border-radius:11px;height:auto}
+.st-key-studio [data-testid="stFileChips"] button[kind="borderlessIcon"] > div {display:none}
+.st-key-studio [data-testid="stFileChips"] button[kind="borderlessIcon"]::after {content:"Changer de photo";font-size:15px;font-weight:600}
+.st-key-studio [data-testid="stAlert"] p {font-weight:700;font-size:18px;color:#075e55}
+.st-key-studio [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) p {font-size:15px;color:#9f1239}
+

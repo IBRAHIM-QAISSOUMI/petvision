@@ -29,3 +29,10 @@ outputs/*
 
 # Jupyter
 .ipynb_checkpoints/
+!models/petvision.joblib
+!outputs/cv.json
+!outputs/metrics.json
+!outputs/selection.json
+!outputs/test.csv
+!outputs/test.png
+.streamlit/secrets.toml

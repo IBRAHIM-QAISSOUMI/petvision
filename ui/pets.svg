@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Un chat roux et un chien blanc dans un jardin">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e9df"/><stop offset="1" stop-color="#e1f6db"/></linearGradient>
+  <linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#ffb65b"/><stop offset="1" stop-color="#ec733a"/></linearGradient>
+  <g id="eye"><ellipse rx="11" ry="14" fill="#172f3e"/><circle cx="-3" cy="-5" r="3.6" fill="white"/></g>
+  <g id="leaf" fill="#207f70"><path d="M0 0Q-58-10-52-65Q-8-55 0 0M-4-14Q-21-62 16-85Q36-37-4-14M0 0Q21-51 55-38Q39 0 0 0"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H520V420H0Z"/>
+<circle cx="176" cy="141" r="99" fill="#ffdf8d"/>
+<path fill="#fffdf4" d="M-10 96q10-24 37-19q22-43 62-3q25-8 38 22Zm345-20q9-14 30-15q24-50 60-11q31-14 44 9q23-4 33 17Z"/>
+<path fill="#92cdb1" d="M0 224Q61 136 147 226Q226 293 331 227T520 151V420H0Z"/>
+<path fill="#5bb09a" d="M0 174Q71 210 94 281L455 271Q494 209 520 216V420H0Z"/>
+<use href="#leaf" transform="translate(30 325) rotate(-25) scale(1.5)"/>
+<use href="#leaf" transform="translate(477 314) rotate(25) scale(1.55)"/>
+<g fill="none" stroke="#367e77" stroke-width="3.5" stroke-linecap="round"><path d="M224 71q10-3 17 5q3-10 15-12M265 41q7-1 10 4q4-8 12-7"/></g>
+<!-- Dog -->
+<path d="M237 431Q236 322 307 269L428 275Q482 320 490 431" fill="#fff9ed"/>
+<path d="M278 262Q302 320 419 272L435 312Q361 369 267 316Z" fill="#135f61"/>
+<circle cx="339" cy="338" r="17" fill="#ffbf45" stroke="#fff4cc" stroke-width="4"/>
+<path fill="#273e50" d="M312 113Q265 89 238 153Q193 251 249 255Q286 254 300 207M391 115Q448 85 475 148Q536 255 462 252Q422 249 407 200"/>
+<path fill="#fff9ed" d="M257 225Q262 102 337 98Q332 86 324 83Q351 79 361 94Q381 80 389 91L379 102Q440 114 452 218Q472 303 354 310Q239 307 257 225Z"/>
+<path fill="#324b5b" d="M378 102Q432 108 446 183Q432 226 401 220Q355 209 379 161Q397 128 378 102Z"/>
+<use href="#eye" x="305" y="191"/><use href="#eye" x="397" y="191"/>
+<path d="M290 165q8-9 20-5" stroke="#324b5b" fill="none" stroke-linecap="round" stroke-width="5"/>
+<path fill="#203746" d="M317 246Q350 257 383 246Q381 286 349 286Q320 285 317 246Z"/>
+<path fill="#ee8377" d="M332 266Q350 259 367 266V278Q367 302 349 302Q330 301 332 278Z"/>
+<path fill="#f3e6d5" d="M350 217C290 199 281 272 326 260Q348 257 350 247Q360 263 381 260C418 245 389 203 350 217"/>
+<path fill="#172e3c" d="M327 223C324 207 376 207 373 223Q369 240 350 241Q331 239 327 223"/>
+<path d="M350 238v10" stroke="#172e3c" stroke-width="5"/>
+<!-- Cat -->
+<path fill="url(#fur)" d="M60 436Q54 336 117 314L232 313Q291 353 273 436"/>
+<path fill="#fff2dc" d="M129 426Q133 338 194 325Q246 360 238 426"/>
+<path fill="#196b70" d="M101 310l135-9l2 40q-61 31-137 0Z"/>
+<circle cx="175" cy="356" r="13" fill="#ffd36b"/>
+<path fill="url(#fur)" d="M65 244Q51 121 73 134L138 177Q171 167 204 176L259 133Q279 122 268 245Q294 340 169 342Q39 341 65 244Z"/>
+<path fill="#df6850" d="M78 205L75 155L117 186ZM222 185L254 154L254 204Z"/>
+<path fill="#c65b33" d="M136 177Q145 218 154 174L166 172Q170 232 183 173L196 175Q193 212 210 172Q171 165 136 177M61 254l33 12l-33 3M62 279l34 4l-30 9M272 250l-32 13l33 1M271 274l-31 6l26 6"/>
+<use href="#eye" x="120" y="246"/><use href="#eye" x="216" y="246"/>
+<path fill="#fff3de" d="M168 274C136 250 91 304 169 342Q232 311 202 277Q185 263 168 274"/>
+<path fill="#563439" d="M155 274Q166 269 181 274Q181 282 168 287Q156 282 155 274"/>
+<g fill="none" stroke="#563439" stroke-width="3" stroke-linecap="round"><path d="M168 284v7q-9 13-21 3M168 291q10 12 21 3M115 282l-65-9m65 18l-69 10m175-19l59-9m-59 18l62 10"/></g>
+<use href="#leaf" transform="translate(53 431) rotate(-25) scale(1.3)"/><use href="#leaf" transform="translate(479 435) rotate(12) scale(1.3)"/>
+<path fill="#ffcb63" d="M34 389Q0 390 11 363Q23 351 36 368Q56 342 64 372Q69 385 46 388Q53 407 33 404Q22 402 34 389"/>
+<circle cx="37" cy="381" r="6" fill="#fff6da"/>
+</svg>
