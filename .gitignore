@@ -36,3 +36,10 @@ outputs/*
 !outputs/test.csv
 !outputs/test.png
 .streamlit/secrets.toml
+
+frontend/node_modules/
+frontend/dist/
+.deps/
+model/outputs/*.npy
+model/outputs/*.sha256
+*.local.*

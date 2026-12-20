@@ -1,17 +1,31 @@
-# PetVision V1 optimisée en machine learning classique
+# PetVision · React + FastAPI
 
-## Démonstration locale
+## Démo locale
 
-Depuis la racine du dépôt avec Python 3.15, installer les dépendances une première fois. Pour les lancements suivants, conserver la variable $py et relancer la dernière commande. Dans PowerShell, ouvrir http://127.0.0.1:8509 après le démarrage. Arrêter avec Ctrl+C.
+Dans PowerShell, depuis la racine, lancer `.\start.cmd` puis ouvrir http://127.0.0.1:8000. Ctrl+C arrête le serveur. La démo sert le build de React depuis FastAPI. Aucun transfert vers un service externe. Ne pas exposer ce serveur de démonstration sur Internet.
+
+## Installation après clonage
+
+Utiliser Python 3.15 et Node 26 comme sur la machine de développement.
 
 ```powershell
 python -m venv .venv
-$py = '.\.venv\Scripts\python.exe'
-& $py -m pip install -r requirements.txt
-& $py -B -m streamlit run app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+.\start.cmd
 ```
 
-Le modèle est déjà entraîné. La page Tailwind utilise des fichiers locaux et accepte les JPG et PNG. La prédiction sur fichier fonctionne sans dataset. Pour les exemples, le test automatisé et le réentraînement, placer images/ et annotations/ de Oxford-IIIT Pet dans data/raw/ ou définir $env:PETVISION_DATA avec le chemin du dossier contenant ces deux répertoires. Le modèle choisit toujours Chat ou Chien, même si la photo ne montre aucun des deux. L'accuracy globale ne donne pas la probabilité de réussite sur une photo particulière.
+Le lanceur privilégie .venv puis accepte le Python de PetVision voisin avec les dépendances FastAPI locales dans .deps. Pour développer avec rechargement, garder le serveur actif et lancer `npm.cmd --prefix frontend run dev` dans un autre terminal. Ouvrir http://127.0.0.1:5173. Reconstruire le build après modification pour le port 8000.
+
+## Organisation
+
+- frontend/src contient React et Tailwind. Historique en mémoire limité à douze images par onglet. Les photos disparaissent de la page après rechargement.
+- api/main.py charge le SVM et sert GET /api/info, GET /api/example/{index} et POST /api/predict (champ multipart file, JPG ou PNG, 10 Mo, 24 mégapixels). Documentation interactive sur /docs.
+- model contient le code, le fichier models/petvision.joblib et les résultats dans outputs. Ne charger que des modèles de confiance.
+- Les exemples utilisent les images locales de Oxford-IIIT Pet. Placer images et annotations sous data/raw ou définir PETVISION_DATA. À défaut, le dossier voisin PetVision/data/raw est utilisé si disponible. La prédiction sur fichier fonctionne sans dataset.
+
+## Modèle et résultats
 
 ## Comment expliquer le modèle
 
@@ -19,7 +33,7 @@ Le modèle est déjà entraîné. La page Tailwind utilise des fichiers locaux e
 - LBP compare les pixels à leurs voisins à trois distances. On compte les motifs de texture sur toute la vue grise de 128 × 128 et dans quatre zones. Cela décrit par exemple le pelage, mais aussi les textures du fond.
 - Une variante ajoute HOG avec des cellules plus fines sur une grille de 48 × 48. Chaque bloc est standardisé sur le pli d'apprentissage et pondéré selon sa taille et le poids choisi.
 - Pour chaque paire de photos, on moyenne les similarités RBF des quatre combinaisons entre vues normales et réfléchies. Les reflets restent avec leur original. Le SVM pondère les classes pour tenir compte des chiens plus nombreux. C règle le coût des erreurs et gamma contrôle la sensibilité aux différences entre photos. Un score supérieur ou égal au seuil donne Chien.
-- Le fichier models/petvision.joblib contient les étiquettes, le réglage, le normaliseur, les vecteurs supports, leurs coefficients et la constante. Le code dans src/descriptors.py et src/optimized.py est commun à la démo et au test.
+- Le fichier model/models/petvision.joblib contient les étiquettes, le réglage, le normaliseur, les vecteurs supports, leurs coefficients et la constante. Le code dans model/src/descriptors.py et model/src/optimized.py est commun à la démo et au test.
 
 ## Sélection sur trainval uniquement
 
@@ -56,22 +70,5 @@ Après réentraînement sur les 3 680 images, le modèle rechargé a été éval
 
 Sur 1 183 chats, 839 sont reconnus et 344 sont classés Chien. Sur 2 486 chiens, 2 166 sont reconnus et 320 sont classés Chat. Le modèle gagne 199 bonnes réponses, soit 5,42 points. Le rappel Chat reste inférieur au rappel Chien. La moyenne des deux rappels vaut 79,02 %.
 
-## Reproduire les calculs
 
-Depuis le même dossier PowerShell, avec la variable $py définie plus haut. Ces commandes régénèrent les fichiers de cette copie. Le cache se crée au besoin à partir des images de data/raw. Ne pas utiliser le test pour changer les réglages.
-
-```powershell
-& $py -B compare.py
-& $py -B train.py
-& $py -B plots.py
-& $py -B smoke_test.py
-```
-
-Le dernier script nécessite le port 8509 libre. Il démarre un serveur temporaire, contrôle sa santé et vérifie séparément avec AppTest deux vrais fichiers et un faux JPEG. Le script de test arrête son propre serveur à la fin.
-
-- outputs/cv.json contient les réglages et résultats de validation.
-- outputs/selection.json conserve le choix avant test.
-- outputs/metrics.json et outputs/test.csv détaillent le résultat global et les prédictions individuelles (0 pour Chat, 1 pour Chien).
-- outputs/test.png montre la matrice de confusion et la courbe ROC.
-
-Le test officiel avait déjà servi de référence pour des versions antérieures. Il mesure la performance sur Oxford et ne garantit pas la même précision pour des photos prises ailleurs. Cette recherche limitée ne prouve pas un maximum théorique.
+Pour reproduire les calculs avec le dataset et les dépendances installées, lancer depuis model les scripts compare.py, train.py puis plots.py. Ces scripts régénèrent les résultats et remplacent le modèle. Le test Oxford a déjà servi de référence aux versions précédentes.
